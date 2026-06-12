@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #08090b;
+  }
+
+  ::selection {
+    background-color: #c9cdd3;
+    color: #08090b;
+  }
+
+  /* Visible focus states for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #c9cdd3;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] sm:text-xs tracking-widest2 uppercase text-silver-400;
+  }
+
+  .heading-display {
+    @apply font-display font-semibold tracking-tight text-silver-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-silver-100 px-7 py-3.5 text-sm font-semibold tracking-wide text-ink-950 transition-all duration-300 hover:bg-white hover:shadow-glow-silver active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-silver-500/40 bg-white/[0.02] px-7 py-3.5 text-sm font-semibold tracking-wide text-silver-100 backdrop-blur-sm transition-all duration-300 hover:border-silver-300/70 hover:bg-white/[0.06] active:scale-[0.98];
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-white/[0.06] bg-gradient-to-b from-ink-800/80 to-ink-900/80 backdrop-blur-sm;
+  }
+
+  .chrome-text {
+    @apply bg-chrome-gradient bg-clip-text text-transparent;
+  }
+
+  .divider-line {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
