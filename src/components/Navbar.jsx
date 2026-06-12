@@ -32,7 +32,31 @@ export default function Navbar() {
     }
   }, [open])
 
-  const handleLinkClick = () => setOpen(false)
+  // Close the mobile menu first, then scroll to the target section once
+  // the close animation has finished — clicking an anchor while the menu
+  // is collapsing can cause the browser to drop the scroll/jump entirely.
+  const handleNavClick = (e, href) => {
+    e.preventDefault()
+    const targetId = href.replace('#', '')
+    const wasOpen = open
+    setOpen(false)
+
+    const scrollToTarget = () => {
+      const el = document.getElementById(targetId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      } else if (targetId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+
+    if (wasOpen) {
+      // Match the mobile menu's exit transition duration
+      setTimeout(scrollToTarget, 300)
+    } else {
+      scrollToTarget()
+    }
+  }
 
   return (
     <header
@@ -43,7 +67,12 @@ export default function Navbar() {
       }`}
     >
       <nav className="container-px mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between">
-        <a href="#top" className="flex items-center" aria-label="Chris's Mobile Car Detailing — home">
+        <a
+          href="#top"
+          onClick={(e) => handleNavClick(e, '#top')}
+          className="flex items-center"
+          aria-label="Chris's Mobile Car Detailing — home"
+        >
           <Logo />
         </a>
 
@@ -53,6 +82,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-medium text-silver-300 transition-colors hover:text-white"
               >
                 {link.label}
@@ -69,7 +99,7 @@ export default function Navbar() {
             <Phone size={16} strokeWidth={2} />
             {siteConfig.phone.display}
           </a>
-          <a href="#contact" className="btn-primary !px-5 !py-2.5 text-xs">
+          <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-primary !px-5 !py-2.5 text-xs">
             Book A Detail
           </a>
         </div>
@@ -101,7 +131,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={handleLinkClick}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className="block rounded-lg px-3 py-3 text-base font-medium text-silver-200 transition-colors hover:bg-white/[0.04] hover:text-white"
                   >
                     {link.label}
@@ -116,7 +146,7 @@ export default function Navbar() {
                   <Phone size={16} />
                   {siteConfig.phone.display}
                 </a>
-                <a href="#contact" onClick={handleLinkClick} className="btn-primary w-full">
+                <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-primary w-full">
                   Book A Detail
                 </a>
               </li>
